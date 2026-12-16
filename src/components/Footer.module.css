@@ -1,112 +1,78 @@
 .footer {
-    background-color: var(--text-main);
-    color: var(--white);
-    padding: 5rem 0 2rem;
+    background-color: var(--paper);
+    border-top: 1px solid var(--line);
+    padding: 44px 7vw;
 }
 
-.footerContent {
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: 4rem;
-    margin-bottom: 4rem;
+.footerInner {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
 }
 
-.footerBrand p {
-    color: #999;
-    margin-top: 0.5rem;
-    margin-bottom: 1.2rem;
+.footerLogo {
+    display: flex;
+    align-items: center;
 }
 
-.emailBadge {
+.logoImg {
+    height: 84px;
+    width: auto;
+    object-fit: contain;
+}
+
+.tagline {
+    font-family: var(--font-body);
+    font-size: 11px;
+    letter-spacing: 1.6px;
+    color: var(--muted);
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    font-family: var(--font-body);
+    font-size: 11px;
+    letter-spacing: 0.6px;
+    color: var(--muted);
+}
+
+.metaLinks {
     display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
-    padding: 0.5rem 0.9rem;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 9999px;
-    color: var(--accent);
-    font-size: 0.82rem;
-    letter-spacing: 0.03em;
-    transition: all 0.3s ease;
-    text-decoration: none;
+    gap: 8px;
+    font-size: 11px;
 }
 
-.emailBadge:hover {
-    background: rgba(255, 255, 255, 0.18);
-    border-color: var(--accent);
-    color: var(--white);
-    transform: translateY(-2px);
+.metaLinks a {
+    color: var(--gold);
+    transition: color 0.2s ease;
 }
 
-.contactText {
-    color: #999;
-    font-size: 0.85rem;
-    margin-bottom: 0.6rem;
-    line-height: 1.4;
-}
-
-.emailTextLink {
-    color: var(--accent) !important;
-    font-weight: 500;
-    word-break: break-all;
-}
-
-.emailTextLink:hover {
-    color: var(--white) !important;
+.metaLinks a:hover {
+    color: var(--ink);
     text-decoration: underline;
 }
 
-.supportHours {
-    display: block;
-    color: #777;
-    font-size: 0.78rem;
-    margin-top: 0.5rem;
+.sep {
+    color: var(--line);
 }
 
-.footerLinks {
-    display: flex;
-    justify-content: space-around;
-}
-
-.linkColumn h4 {
-    font-family: var(--font-body);
-    font-size: 0.9rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    margin-bottom: 1.5rem;
-    color: var(--accent);
-}
-
-.linkColumn a {
-    display: block;
-    color: #CCC;
-    margin-bottom: 0.8rem;
-    font-size: 0.9rem;
-    transition: color 0.3s;
-}
-
-.linkColumn a:hover {
-    color: var(--white);
-}
-
-.footerBottom {
-    text-align: center;
-    border-top: 1px solid rgba(255,255,255,0.1);
-    padding-top: 2rem;
-    font-size: 0.85rem;
-    color: #999;
-}
-
-@media (max-width: 900px) {
-    .footerContent {
-        grid-template-columns: 1fr;
-        gap: 3rem;
+@media (max-width: 820px) {
+    .footerInner {
+        flex-direction: column;
+        text-align: center;
     }
-    
-    .footerLinks {
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 2rem;
+
+    .meta {
+        align-items: center;
     }
 }

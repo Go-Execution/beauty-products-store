@@ -1,23 +1,34 @@
 /* 
    Baraka | Pure Beauty
-   Global CSS (Next.js)
+   Global CSS (Next.js) — Warm Editorial Luxury Aesthetic
 */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap');
 
 /* Variables */
 :root {
-    --bg-color: #FAF9F6;
-    --text-main: #2C2C2C;
-    --text-muted: #6B6B6B;
-    --accent: #D8C3B5;
-    --accent-hover: #C2AB9C;
-    --white: #FFFFFF;
+    --paper: #fbf8f3;
+    --cream: #f4efe7;
+    --ink: #28231e;
+    --muted: #766e63;
+    --gold: #b18a53;
+    --gold-light: #d4b98f;
+    --dark: #342b23;
+    --line: #ded5c8;
+    --white: #ffffff;
+
+    /* Aliases for sub-pages compatibility */
+    --bg-color: var(--paper);
+    --text-main: var(--ink);
+    --text-muted: var(--muted);
+    --accent: var(--gold);
+    --accent-hover: #9a7643;
     
-    --font-heading: 'Playfair Display', serif;
-    --font-body: 'Inter', sans-serif;
+    --font-heading: 'Playfair Display', Georgia, serif;
+    --font-title: 'Playfair Display', Georgia, serif;
+    --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     
-    --transition-smooth: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    --transition-smooth: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
 /* Reset & Base Styles */
@@ -33,9 +44,9 @@ html {
 
 body {
     font-family: var(--font-body);
-    color: var(--text-main);
-    background-color: var(--bg-color);
-    line-height: 1.6;
+    color: var(--ink);
+    background-color: var(--paper);
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
 }
 
@@ -58,23 +69,23 @@ button {
 }
 
 .container {
-    max-width: 1200px;
+    max-width: 1240px;
     margin: 0 auto;
     padding: 0 2rem;
 }
 
 .section-padding {
-    padding: 6rem 0;
+    padding: 5.5rem 0;
 }
 
 @media (max-width: 600px) {
     .section-padding {
-        padding: 4rem 0;
+        padding: 3.5rem 0;
     }
 }
 
 .bg-light {
-    background-color: var(--white);
+    background-color: var(--cream);
 }
 
 /* Typography */
@@ -84,10 +95,11 @@ h1, h2, h3, .logo {
 }
 
 .section-title {
-    font-size: 2.5rem;
+    font-size: clamp(2rem, 4vw, 3rem);
     text-align: center;
-    margin-bottom: 3rem;
-    letter-spacing: -0.02em;
+    margin-bottom: 2.5rem;
+    letter-spacing: -0.01em;
+    color: var(--ink);
 }
 
 .section-title.text-left {
@@ -95,53 +107,53 @@ h1, h2, h3, .logo {
 }
 
 .page-title {
-    font-size: 3.5rem;
+    font-size: clamp(2.2rem, 4.5vw, 3.2rem);
     text-align: center;
-    margin: 1.5rem 0 2rem;
-}
-
-@media (max-width: 600px) {
-    .page-title {
-        font-size: 2.5rem;
-        margin: 1rem 0 1.5rem;
-    }
+    margin: 1rem 0 2rem;
+    color: var(--ink);
 }
 
 /* Common UI Elements */
 .cta-button {
     display: inline-block;
-    padding: 1rem 2.5rem;
-    background-color: var(--text-main);
+    padding: 15px 26px;
+    background-color: var(--dark);
     color: var(--white);
-    font-size: 0.9rem;
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 500;
     text-transform: uppercase;
-    letter-spacing: 0.1em;
+    letter-spacing: 2px;
+    border: 1px solid var(--dark);
+    border-radius: 0;
     transition: var(--transition-smooth);
 }
 
 .cta-button:hover {
-    background-color: var(--accent);
-    color: var(--text-main);
+    background-color: var(--gold);
+    border-color: var(--gold);
+    color: var(--white);
 }
 
 .cta-button.outline {
     background-color: transparent;
-    color: var(--text-main);
-    border: 1px solid var(--text-main);
+    color: var(--ink);
+    border: 1px solid var(--line);
 }
 
 .cta-button.outline:hover {
-    background-color: var(--text-main);
+    background-color: var(--dark);
+    border-color: var(--dark);
     color: var(--white);
 }
 
 .icon-btn {
-    color: var(--text-main);
-    transition: opacity 0.3s;
+    color: var(--ink);
+    transition: opacity 0.25s;
 }
 
 .icon-btn:hover {
-    opacity: 0.6;
+    opacity: 0.65;
 }
 
 /* Animations */
@@ -152,11 +164,24 @@ h1, h2, h3, .logo {
 
 .fade-in {
     opacity: 0;
-    animation: fadeIn 1s forwards;
+    animation: fadeIn 0.8s ease forwards;
+}
+
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(12px);
+    animation: fadeInUp 0.7s ease forwards;
 }
 
 @keyframes fadeIn {
     to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* Main content wrapper */
@@ -164,17 +189,16 @@ h1, h2, h3, .logo {
     min-height: 70vh;
 }
 
-/* Sub-pages wrapper to prevent overlap with fixed navbar */
+/* Sub-pages wrapper (header is now sticky, so moderate top spacing is ideal) */
 .page-wrapper {
     min-height: 70vh;
-    padding-top: 11rem;
+    padding-top: 3.5rem;
     padding-bottom: 5rem;
 }
 
 @media (max-width: 768px) {
     .page-wrapper {
-        padding-top: 9.5rem;
+        padding-top: 2.5rem;
         padding-bottom: 3.5rem;
     }
 }
-
