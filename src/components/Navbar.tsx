@@ -40,12 +40,11 @@ export default function Navbar() {
             />
           </Link>
 
-          {/* Center: Navigation Links */}
+          {/* Center: Navigation Links (Inner Pages) */}
           <nav className={`${styles.nav} ${mobileMenuOpen ? styles.navActive : ''}`} aria-label="Main navigation">
-            <Link href="/#shop" onClick={closeMenu}>Shop</Link>
-            <Link href="/#story" onClick={closeMenu}>Our Story</Link>
-            <Link href="/#contact" onClick={closeMenu}>Contact</Link>
-            <Link href="/shop" className={styles.mobileOnlyLink} onClick={closeMenu}>All Products</Link>
+            <Link href="/" onClick={closeMenu}>Home</Link>
+            <Link href="/shop" onClick={closeMenu}>Shop</Link>
+            <Link href="/contact" onClick={closeMenu}>Contact</Link>
             <Link href="/admin" className={styles.mobileOnlyLink} onClick={closeMenu}>Admin</Link>
           </nav>
 
